@@ -1,0 +1,27 @@
+{
+  // «Полка» in your own Cloudflare account. The button in README.md makes the database and the file
+  // store by itself; nothing here has to be filled in.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Not «polka»: that is what the main server and its database are called in their own account, and
+  // a deploy from here must never land on them.
+  "name": "my-polka",
+  "main": "worker.js",
+  "no_bundle": true,
+  "find_additional_modules": false,
+  "compatibility_date": "2026-09-01",
+  "workers_dev": true,
+  "d1_databases": [{ "binding": "DB", "database_name": "my-polka", "migrations_dir": "migrations" }],
+  "kv_namespaces": [{ "binding": "FILES" }],
+  // Books take up to 1 GB here. For 10 GB turn R2 on in the dashboard (it asks for a card, the first
+  // 10 GB are free), then uncomment:
+  // "r2_buckets": [{ "binding": "BOOKS", "bucket_name": "my-polka-books" }],
+  "triggers": { "crons": ["*/10 * * * *"] },
+  "vars": {
+    "SELF_HOSTED": "1",
+    // first: the first card is yours and no others are made; open: anyone may; closed: nobody
+    "SIGNUPS": "first",
+    "IOS_LINKS": "1",
+    "OBSIDIAN_ID": "polka"
+  },
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,26 @@
+# «Полка» with its own https address: put the domain into .env (POLKA_DOMAIN=books.example.com),
+# point the domain at this machine, open ports 80 and 443, then: docker compose up -d
+services:
+  polka:
+    build: .
+    restart: unless-stopped
+    environment:
+      POLKA_URL: https://${POLKA_DOMAIN:?write POLKA_DOMAIN=… into .env}
+      POLKA_PROXY: xff
+      SIGNUPS: ${SIGNUPS:-first}
+      TELEGRAM_BOT_NAME: ${TELEGRAM_BOT_NAME:-}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_WEBHOOK_SECRET: ${TELEGRAM_WEBHOOK_SECRET:-}
+    volumes:
+      - polka:/data
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${POLKA_DOMAIN} --to polka:8080
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes:
+      - caddy:/data
+    depends_on: [polka]
+volumes:
+  polka:
+  caddy:

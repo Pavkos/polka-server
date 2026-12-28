@@ -1,0 +1,15 @@
+{
+  "name": "polka-server",
+  "version": "1.0.0",
+  "private": true,
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "type": "module",
+  "description": "«Полка» on your own server: Cloudflare or any machine with Node 22.16+",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.mjs",
+    "deploy": "wrangler d1 migrations apply DB --remote && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.149.0"
+  }
+}
