@@ -10,7 +10,7 @@
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/Pavkos/polka-server)
 
-1. Нажмите кнопку, войдите и согласитесь. База и хранилище создадутся сами.
+1. Нажмите кнопку, войдите в Cloudflare и подключите GitHub (**New GitHub connection**). Остальные поля уже заполнены, внизу нажмите **Deploy**. База и хранилище создадутся сами.
 2. Откройте адрес, который покажет Cloudflare: `https://my-polka.<ваше имя>.workers.dev`.
 3. На странице будет код. На iPhone: «Полка» → Профиль → Подключить, наведите камеру и согласитесь перейти. Место в книгах и цитаты с iPhone переедут сами. Первый, кто войдёт, станет хозяином, потом регистрация закроется.
 
@@ -24,7 +24,7 @@
 
 ```sh
 git clone https://github.com/Pavkos/polka-server && cd polka-server
-cp .env.example .env        # впишите POLKA_DOMAIN
+cp docker.env.example .env  # впишите POLKA_DOMAIN
 docker compose up -d
 ```
 

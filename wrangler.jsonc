@@ -18,12 +18,8 @@
   // 10 GB are free), then uncomment:
   // "r2_buckets": [{ "binding": "BOOKS", "bucket_name": "my-polka-books" }],
   "triggers": { "crons": ["*/10 * * * *"] },
-  "vars": {
-    "SELF_HOSTED": "1",
-    // first: the first card is yours and no others are made; open: anyone may; closed: nobody
-    "SIGNUPS": "first",
-    "IOS_LINKS": "1",
-    "OBSIDIAN_ID": "polka"
-  },
+  // Every line here is a field in the button's form, so there is one. To let others make an account on your
+  // server add "SIGNUPS": "open".
+  "vars": { "SELF_HOSTED": "1" },
   "observability": { "enabled": true }
 }
