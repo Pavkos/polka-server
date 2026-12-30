@@ -10,8 +10,10 @@
   "find_additional_modules": false,
   "compatibility_date": "2026-09-01",
   "workers_dev": true,
-  "d1_databases": [{ "binding": "DB", "database_name": "my-polka", "migrations_dir": "migrations" }],
-  "kv_namespaces": [{ "binding": "FILES" }],
+  // The zeros are for the button: it cannot read a database or a store without an id, and it writes the
+  // real ones over them in your copy.
+  "d1_databases": [{ "binding": "DB", "database_name": "my-polka", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }],
+  "kv_namespaces": [{ "binding": "FILES", "id": "00000000000000000000000000000000" }],
   // Books take up to 1 GB here. For 10 GB turn R2 on in the dashboard (it asks for a card, the first
   // 10 GB are free), then uncomment:
   // "r2_buckets": [{ "binding": "BOOKS", "bucket_name": "my-polka-books" }],
